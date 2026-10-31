@@ -1,0 +1,36 @@
+{
+  "theme": "dark",
+  "enabledPlugins": {
+    "frontend-design@claude-plugins-official": true
+  },
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "disableAutoMode": "disable",
+    "deny": [
+      "Read(.secret*)",
+      "Read(.secrets*)",
+      "Read(.secrets/**)",
+      "Read(.env*)",
+      "Read(**/.env*)",
+      "Read(~/.ssh/*)",
+      "Read(~/.aws/*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(rm -rf *)",
+      "Bash(git push --force*)",
+      "Bash(sudo *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(dangerouslyDisableSandbox:true)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "denyRead": ["~/**/.secrets"]
+    }
+  },
+
