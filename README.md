@@ -29,11 +29,11 @@ Everything is driven by a small Ansible playbook under `install/`; `install.sh` 
 
 The installer places every top-level entry in this repo, every CLI app folder under `.config/`, and every immediate entry under `.codex/` into the right place under `$HOME`. It symlinks by default; `--copy` copies the entries instead. The `.codex` entries are placed individually under `~/.codex/`; the repository's `.codex` directory itself is not linked. The installer also installs any missing CLI dependencies (`eza`, `bat`, `fd`, `starship`, `yazi`, `nvim`, `rustup`, `nvm`/Node, …). Anything already present at a destination gets backed up first, under `~/.dotfiles_backup/<timestamp>/`.
 
-On Linux, shared tools are installed with sudo through apt/pacman. Neovim is ensured at version 0.12.0 or newer, using the latest stable upstream release when missing or older. Missing Yazi, Tree-sitter, uv, and Devsy executables use upstream releases installed as root under `/usr/local/bin`. Downloads are staged in a private temporary directory and removed afterward. Existing installations under `~/.local/bin` are preserved and can still take precedence in your PATH.
+On Linux, shared tools are installed with sudo through apt/pacman. Neovim is ensured at version 0.12.0 or newer, using the latest stable upstream release when missing or older. Missing Yazi, Tree-sitter, and uv executables use upstream releases installed as root under `/usr/local/bin`. Downloads are staged in a private temporary directory and removed afterward. Existing installations under `~/.local/bin` are preserved and can still take precedence in your PATH.
 
-On macOS, install Homebrew first. The installer uses it for CLI tools and installs Devsy into `~/.local/bin` when the latest upstream release includes a matching macOS binary. It does not use sudo for Homebrew packages. Podman runs in its macOS VM; create and start it once with `podman machine init && podman machine start` before using Devsy containers.
+On macOS, install Homebrew first. The installer uses it for CLI tools. It does not use sudo for Homebrew packages. Podman runs in its macOS VM; create and start it once with `podman machine init && podman machine start` before using containers.
 
-NVM, Node, pnpm, Zsh plugins, and optional Rust toolchains are set up separately for the target user. Editor plugins, caches, credentials, Podman storage, and Devsy configuration remain in that user's home. An existing `NVM_DIR` is respected, including in devcontainers.
+NVM, Node, pnpm, Zsh plugins, and optional Rust toolchains are set up separately for the target user. Editor plugins, caches, credentials, and Podman storage remain in that user's home. An existing `NVM_DIR` is respected, including in devcontainers.
 
 After installing the system tools from your main account, install the configuration and user tools for `dev` without sudo:
 
@@ -115,7 +115,7 @@ To keep the values somewhere else entirely, point at any file with
 - macOS: Homebrew; if Ansible is missing, `install.sh` installs it with Homebrew
 - Supported package managers: `apt` and `pacman` on Linux; Homebrew on macOS
 
-For a noninteractive full Linux install, pass `--no-become-pass` and run as root or with passwordless sudo. Local macOS installs do not use become. This is useful when invoking the Linux installer from a container lifecycle or Devsy command.
+For a noninteractive full Linux install, pass `--no-become-pass` and run as root or with passwordless sudo. Local macOS installs do not use become. This is useful when invoking the Linux installer from a container lifecycle command.
 
 ## WSL: Windows Terminal font
 

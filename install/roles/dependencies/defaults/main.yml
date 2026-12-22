@@ -1,6 +1,5 @@
 ---
 skip_packages: false
-local_bin: "{{ ansible_facts.env.HOME }}/.local/bin"
 system_bin: /usr/local/bin
 
 # Empty: let npm resolve the pnpm version itself. Set per host via
@@ -61,9 +60,6 @@ tree_sitter_arch_map:
 uv_arch_map:
   x86_64: x86_64
   aarch64: aarch64
-devsy_arch_map:
-  x86_64: amd64
-  aarch64: arm64
 neovim_minimum_version: "0.12.0"
 neovim_arch_map:
   x86_64: x86_64
