@@ -4,7 +4,11 @@
     "frontend-design@claude-plugins-official": true
   },
   "permissions": {
-    "defaultMode": "default",
+    "allow": [
+      "Read(//tmp/claude*/**)",
+      "Edit(//tmp/claude*/**)"
+    ],
+    "defaultMode": "acceptEdits",
     "disableBypassPermissionsMode": "disable",
     "disableAutoMode": "disable",
     "deny": [
@@ -29,6 +33,7 @@
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
+    "autoAllowBashIfSandboxed": true,
     "filesystem": {
       "denyRead": ["~/**/.secrets"]
     }
