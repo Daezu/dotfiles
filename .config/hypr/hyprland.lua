@@ -335,3 +335,12 @@ hl.window_rule({
     workspace = "2",
     fullscreen = true,
 })
+
+hl.window_rule({
+    name = "Gamedev",
+    match = { initial_title = "Godot" },
+
+    workspace = "5 silent",
+    no_initial_focus = true,
+    suppress_event = "activatefocus",
+})
