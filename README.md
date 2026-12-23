@@ -117,6 +117,16 @@ To keep the values somewhere else entirely, point at any file with
 
 For a noninteractive full Linux install, pass `--no-become-pass` and run as root or with passwordless sudo. Local macOS installs do not use become. This is useful when invoking the Linux installer from a container lifecycle command.
 
+## Updating matugen-themes
+
+`.config/matugen/matugen-themes` is a git subtree of [InioX/matugen-themes](https://github.com/InioX/matugen-themes): its files are committed here and can be edited in place. To merge in the latest upstream version:
+
+```sh
+./scripts/update-matugen-themes.sh
+```
+
+Commit your changes first, the script refuses to run otherwise. If upstream changed the same lines as you, resolve it like any merge conflict. Don't rebase or squash-merge the subtree commits: their messages record which upstream commit was imported last.
+
 ## WSL: Windows Terminal font
 
 `install/roles/wsl` configures the Windows Terminal font from inside WSL (installs a Nerd Font via Chocolatey and patches `settings.json` on the Windows side). Add `--wsl=WIN_USER` to run it on top of the regular install:
